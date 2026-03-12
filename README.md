@@ -2,6 +2,16 @@
 
 A secure REST API for managing personal notes with JWT authentication and Role-Based Access Control (RBAC).
 
+## 🚀 Live Demo
+
+| | Link |
+|---|---|
+| 📚 **Swagger Docs** (Test all APIs here) | [Click Here](https://notes-management-api-production.up.railway.app/api-docs) |
+| ❤️ **Health Check** | [Click Here](https://notes-management-api-production.up.railway.app/health) |
+| 🌐 **Base URL** | https://notes-management-api-production.up.railway.app |
+
+---
+
 ## 🛠 Tech Stack
 
 | Layer | Technology |
@@ -132,7 +142,7 @@ http://localhost:3000/api-docs
 
 ## 🔗 API Endpoints
 
-### Base URL: `http://localhost:3000/api`
+### Base URL: `https://notes-management-api-production.up.railway.app/api`
 
 ### 🔐 Authentication
 
@@ -172,21 +182,21 @@ http://localhost:3000/api-docs
 
 ### Register User
 ```bash
-curl -X POST http://localhost:3000/api/auth/register \
+curl -X POST https://notes-management-api-production.up.railway.app/api/auth/register \
   -H "Content-Type: application/json" \
   -d '{"username":"alice","email":"alice@example.com","password":"password123"}'
 ```
 
 ### Login
 ```bash
-curl -X POST http://localhost:3000/api/auth/login \
+curl -X POST https://notes-management-api-production.up.railway.app/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email":"alice@example.com","password":"password123"}'
 ```
 
 ### Create Note
 ```bash
-curl -X POST http://localhost:3000/api/notes \
+curl -X POST https://notes-management-api-production.up.railway.app/api/notes \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer YOUR_TOKEN_HERE" \
   -d '{"title":"My Note","content":"Note content here"}'
@@ -194,19 +204,19 @@ curl -X POST http://localhost:3000/api/notes \
 
 ### Get All Notes
 ```bash
-curl http://localhost:3000/api/notes \
+curl https://notes-management-api-production.up.railway.app/api/notes \
   -H "Authorization: Bearer YOUR_TOKEN_HERE"
 ```
 
 ### Get Notes with Pagination and Search
 ```bash
-curl "http://localhost:3000/api/notes?page=1&limit=5&search=my" \
+curl "https://notes-management-api-production.up.railway.app/api/notes?page=1&limit=5&search=my" \
   -H "Authorization: Bearer YOUR_TOKEN_HERE"
 ```
 
 ### Update Note
 ```bash
-curl -X PUT http://localhost:3000/api/notes/1 \
+curl -X PUT https://notes-management-api-production.up.railway.app/api/notes/1 \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer YOUR_TOKEN_HERE" \
   -d '{"title":"Updated Title","content":"Updated content"}'
@@ -214,13 +224,13 @@ curl -X PUT http://localhost:3000/api/notes/1 \
 
 ### Delete Note
 ```bash
-curl -X DELETE http://localhost:3000/api/notes/1 \
+curl -X DELETE https://notes-management-api-production.up.railway.app/api/notes/1 \
   -H "Authorization: Bearer YOUR_TOKEN_HERE"
 ```
 
 ### Register Admin User
 ```bash
-curl -X POST http://localhost:3000/api/auth/register \
+curl -X POST https://notes-management-api-production.up.railway.app/api/auth/register \
   -H "Content-Type: application/json" \
   -d '{"username":"admin","email":"admin@example.com","password":"admin123","role":"admin"}'
 ```
