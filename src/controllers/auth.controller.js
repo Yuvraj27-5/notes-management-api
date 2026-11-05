@@ -41,9 +41,9 @@ const register = async (req, res) => {
       return res.status(409).json({ success: false, error: 'Username already taken.' });
     }
 
-    // Only allow admin role if explicitly set (could restrict this in production)
-    const userRole = role === 'admin' ? 'admin' : 'user';
-    const user = await User.create({ username, email, password, role: userRole });
+    // Public registration must never grant privileged roles. Admin accounts
+    // should be provisioned through a trusted, out-of-band process.
+    const user = await User.create({ username, email, password, role: 'user' });
 
     const { accessToken, refreshToken } = generateTokens(user);
 
