@@ -228,12 +228,9 @@ curl -X DELETE https://notes-management-api-production.up.railway.app/api/notes/
   -H "Authorization: Bearer YOUR_TOKEN_HERE"
 ```
 
-### Register Admin User
-```bash
-curl -X POST https://notes-management-api-production.up.railway.app/api/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{"username":"admin","email":"admin@example.com","password":"admin123","role":"admin"}'
-```
+### Admin Account Provisioning
+
+Public registration always creates a regular user account. Do not send an `admin` role in a registration request; the API ignores client-supplied roles. Create administrator accounts only through a trusted, authenticated deployment or database administration process. Never expose database credentials or an admin bootstrap secret in client-side code.
 
 ---
 
